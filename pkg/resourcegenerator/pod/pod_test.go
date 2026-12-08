@@ -3,7 +3,7 @@ package pod
 import (
 	"testing"
 
-	"github.com/kartverket/skiperator/api/common/podtypes"
+	"github.com/kartverket/skiperator/v2/api/common/podtypes"
 	"github.com/stretchr/testify/assert"
 	corev1 "k8s.io/api/core/v1"
 )

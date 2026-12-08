@@ -3,11 +3,11 @@ package controllers
 import (
 	"context"
 
-	commontypes "github.com/kartverket/skiperator/api/common"
-	controllercommon "github.com/kartverket/skiperator/internal/controllers/common"
-	"github.com/kartverket/skiperator/pkg/gwapi"
-	"github.com/kartverket/skiperator/pkg/log"
-	"github.com/kartverket/skiperator/pkg/mesh"
+	commontypes "github.com/kartverket/skiperator/v2/api/common"
+	controllercommon "github.com/kartverket/skiperator/v2/internal/controllers/common"
+	"github.com/kartverket/skiperator/v2/pkg/gwapi"
+	"github.com/kartverket/skiperator/v2/pkg/log"
+	"github.com/kartverket/skiperator/v2/pkg/mesh"
 	"k8s.io/apimachinery/pkg/runtime"
 )
 

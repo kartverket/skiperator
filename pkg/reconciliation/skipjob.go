@@ -3,10 +3,10 @@ package reconciliation
 import (
 	"context"
 
-	skiperatorv1beta1 "github.com/kartverket/skiperator/api/v1beta1"
-	"github.com/kartverket/skiperator/internal/config"
-	"github.com/kartverket/skiperator/pkg/log"
-	"github.com/kartverket/skiperator/pkg/mesh"
+	skiperatorv1beta1 "github.com/kartverket/skiperator/v2/api/v1beta1"
+	"github.com/kartverket/skiperator/v2/internal/config"
+	"github.com/kartverket/skiperator/v2/pkg/log"
+	"github.com/kartverket/skiperator/v2/pkg/mesh"
 	"k8s.io/client-go/rest"
 )
 

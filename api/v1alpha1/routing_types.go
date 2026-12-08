@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/kartverket/skiperator/api/common"
-	"github.com/kartverket/skiperator/pkg/util"
+	"github.com/kartverket/skiperator/v2/api/common"
+	"github.com/kartverket/skiperator/v2/pkg/util"
 	"github.com/nais/liberator/pkg/namegen"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/util/validation"

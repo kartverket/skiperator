@@ -3,9 +3,9 @@ package gatewayapi
 import (
 	"fmt"
 
-	"github.com/kartverket/skiperator/api/common/istiotypes"
-	skiperatorv1alpha1 "github.com/kartverket/skiperator/api/v1alpha1"
-	"github.com/kartverket/skiperator/pkg/reconciliation"
+	"github.com/kartverket/skiperator/v2/api/common/istiotypes"
+	skiperatorv1alpha1 "github.com/kartverket/skiperator/v2/api/v1alpha1"
+	"github.com/kartverket/skiperator/v2/pkg/reconciliation"
 	gatewayapiv1 "sigs.k8s.io/gateway-api/apis/v1"
 )
 

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"testing"
 
-	skiperatorv1alpha1 "github.com/kartverket/skiperator/api/v1alpha1"
+	skiperatorv1alpha1 "github.com/kartverket/skiperator/v2/api/v1alpha1"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	istionetworkingv1 "istio.io/client-go/pkg/apis/networking/v1"

@@ -1,7 +1,7 @@
 package authorizationpolicy
 
 import (
-	"github.com/kartverket/skiperator/pkg/mesh"
+	"github.com/kartverket/skiperator/v2/pkg/mesh"
 	v1 "istio.io/api/security/v1"
 )
 

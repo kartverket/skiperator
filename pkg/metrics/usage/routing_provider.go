@@ -1,7 +1,7 @@
 package usage
 
 import (
-	"github.com/kartverket/skiperator/api/v1alpha1"
+	"github.com/kartverket/skiperator/v2/api/v1alpha1"
 	"github.com/prometheus/client_golang/prometheus"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 )

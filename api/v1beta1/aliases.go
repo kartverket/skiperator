@@ -1,11 +1,11 @@
 package v1beta1
 
 import (
-	commontypes "github.com/kartverket/skiperator/api/common"
-	commondigdiratortypes "github.com/kartverket/skiperator/api/common/digdirator"
-	commonistiotypes "github.com/kartverket/skiperator/api/common/istiotypes"
-	commonpodtypes "github.com/kartverket/skiperator/api/common/podtypes"
-	commonprometheustypes "github.com/kartverket/skiperator/api/common/prometheus"
+	commontypes "github.com/kartverket/skiperator/v2/api/common"
+	commondigdiratortypes "github.com/kartverket/skiperator/v2/api/common/digdirator"
+	commonistiotypes "github.com/kartverket/skiperator/v2/api/common/istiotypes"
+	commonpodtypes "github.com/kartverket/skiperator/v2/api/common/podtypes"
+	commonprometheustypes "github.com/kartverket/skiperator/v2/api/common/prometheus"
 )
 
 // ===== digdirator aliases =====

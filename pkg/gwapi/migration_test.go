@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	commontypes "github.com/kartverket/skiperator/api/common"
+	commontypes "github.com/kartverket/skiperator/v2/api/common"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"k8s.io/apimachinery/pkg/api/meta"
