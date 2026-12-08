@@ -1,7 +1,7 @@
 package usage
 
 import (
-	commontypes "github.com/kartverket/skiperator/api/common"
+	commontypes "github.com/kartverket/skiperator/v2/api/common"
 	"github.com/prometheus/client_golang/prometheus"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 )

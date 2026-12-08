@@ -7,8 +7,8 @@ import (
 	"time"
 
 	"github.com/go-logr/logr"
-	"github.com/kartverket/skiperator/api/common"
-	"github.com/kartverket/skiperator/pkg/util"
+	"github.com/kartverket/skiperator/v2/api/common"
+	"github.com/kartverket/skiperator/v2/pkg/util"
 	corev1 "k8s.io/api/core/v1"
 	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"

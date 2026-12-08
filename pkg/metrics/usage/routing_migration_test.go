@@ -3,7 +3,7 @@ package usage
 import (
 	"testing"
 
-	commontypes "github.com/kartverket/skiperator/api/common"
+	commontypes "github.com/kartverket/skiperator/v2/api/common"
 	"github.com/stretchr/testify/assert"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 )

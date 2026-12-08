@@ -5,8 +5,8 @@
 package common
 
 import (
-	"github.com/kartverket/skiperator/api/common/istiotypes"
-	"github.com/kartverket/skiperator/api/common/podtypes"
+	"github.com/kartverket/skiperator/v2/api/common/istiotypes"
+	"github.com/kartverket/skiperator/v2/api/common/podtypes"
 	"k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 

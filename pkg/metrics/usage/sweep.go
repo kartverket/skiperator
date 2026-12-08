@@ -3,9 +3,9 @@ package usage
 import (
 	"context"
 
-	"github.com/kartverket/skiperator/api/v1alpha1"
-	"github.com/kartverket/skiperator/api/v1beta1"
-	"github.com/kartverket/skiperator/pkg/log"
+	"github.com/kartverket/skiperator/v2/api/v1alpha1"
+	"github.com/kartverket/skiperator/v2/api/v1beta1"
+	"github.com/kartverket/skiperator/v2/pkg/log"
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"

@@ -4,9 +4,9 @@ import (
 	"maps"
 	"strings"
 
-	skiperatorv1alpha1 "github.com/kartverket/skiperator/api/v1alpha1"
-	skiperatorv1beta1 "github.com/kartverket/skiperator/api/v1beta1"
-	"github.com/kartverket/skiperator/pkg/gwapi"
+	skiperatorv1alpha1 "github.com/kartverket/skiperator/v2/api/v1alpha1"
+	skiperatorv1beta1 "github.com/kartverket/skiperator/v2/api/v1beta1"
+	"github.com/kartverket/skiperator/v2/pkg/gwapi"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 

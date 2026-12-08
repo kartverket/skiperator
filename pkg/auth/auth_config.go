@@ -4,8 +4,8 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/kartverket/skiperator/api/common/digdirator"
-	"github.com/kartverket/skiperator/api/common/istiotypes"
+	"github.com/kartverket/skiperator/v2/api/common/digdirator"
+	"github.com/kartverket/skiperator/v2/api/common/istiotypes"
 )
 
 type AuthConfigs []AuthConfig
