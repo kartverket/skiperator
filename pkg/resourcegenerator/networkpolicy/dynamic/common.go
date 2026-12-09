@@ -186,7 +186,7 @@ func getIngressRules(accessPolicy *podtypes.AccessPolicy, ingresses []string, me
 		}
 	}
 
-	// Allow grafana-alloy to scrape
+	// Allow grafana-alloy and the k8s-monitoring alloy-metrics to scrape
 	if meshMode == mesh.ModeSidecar {
 		promScrapeRuleAlloy := networkingv1.NetworkPolicyIngressRule{
 			From: []networkingv1.NetworkPolicyPeer{
@@ -198,6 +198,17 @@ func getIngressRules(accessPolicy *podtypes.AccessPolicy, ingresses []string, me
 						MatchLabels: map[string]string{
 							"app.kubernetes.io/instance": AlloyAgentName,
 							"app.kubernetes.io/name":     AlloyAgentName,
+						},
+					},
+				},
+				{
+					NamespaceSelector: &metav1.LabelSelector{
+						MatchLabels: map[string]string{"kubernetes.io/metadata.name": AlloyMetricsNamespace},
+					},
+					PodSelector: &metav1.LabelSelector{
+						MatchLabels: map[string]string{
+							"app.kubernetes.io/instance": AlloyMetricsInstance,
+							"app.kubernetes.io/name":     AlloyMetricsName,
 						},
 					},
 				},

@@ -101,5 +101,12 @@ spec:
             matchLabels:
               app.kubernetes.io/instance: alloy
               app.kubernetes.io/name: alloy
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: k8s-monitoring-alloy-metrics
+              app.kubernetes.io/name: alloy-metrics
       ports:
         - port: istio-metrics
