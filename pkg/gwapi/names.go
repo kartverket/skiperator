@@ -3,8 +3,8 @@ package gwapi
 import (
 	"fmt"
 
-	"github.com/kartverket/skiperator/pkg/mesh"
-	"github.com/kartverket/skiperator/pkg/util"
+	"github.com/kartverket/skiperator/v2/pkg/mesh"
+	"github.com/kartverket/skiperator/v2/pkg/util"
 	gatewayapiv1 "sigs.k8s.io/gateway-api/apis/v1"
 )
 

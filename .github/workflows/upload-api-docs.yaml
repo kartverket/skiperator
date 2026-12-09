@@ -19,7 +19,7 @@ permissions:
 jobs:
   update-docs:
     name: Update skiperator documentation in skip.kartverket.no
-    uses: kartverket/github-workflows/.github/workflows/update-skip-docs.yaml@c3fabaec85ee208e5f10782ac71b5a82b30c6bb3 # v4.13.2
+    uses: kartverket/github-workflows/.github/workflows/update-skip-docs.yaml@abd49cf145a8d62b104ebd72f576b7e80276f5ee # v5.1.2
     with:
       source_path: "api-docs.md"
       target_path: "docs/03-applikasjon-utrulling/03-skiperator/04-api-docs.md"

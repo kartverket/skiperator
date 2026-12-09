@@ -3,9 +3,9 @@ package gatewayapi
 import (
 	"fmt"
 
-	skiperatorv1alpha1 "github.com/kartverket/skiperator/api/v1alpha1"
-	"github.com/kartverket/skiperator/pkg/gwapi"
-	"github.com/kartverket/skiperator/pkg/reconciliation"
+	skiperatorv1alpha1 "github.com/kartverket/skiperator/v2/api/v1alpha1"
+	"github.com/kartverket/skiperator/v2/pkg/gwapi"
+	"github.com/kartverket/skiperator/v2/pkg/reconciliation"
 	gatewayapiv1 "sigs.k8s.io/gateway-api/apis/v1"
 )
 

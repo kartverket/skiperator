@@ -3,8 +3,8 @@ package common
 import (
 	"fmt"
 
-	"github.com/kartverket/skiperator/api/common/istiotypes"
-	"github.com/kartverket/skiperator/api/common/podtypes"
+	"github.com/kartverket/skiperator/v2/api/common/istiotypes"
+	"github.com/kartverket/skiperator/v2/api/common/podtypes"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 

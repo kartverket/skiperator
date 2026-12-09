@@ -5,11 +5,11 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/kartverket/skiperator/api/common/podtypes"
-	skiperatorv1alpha1 "github.com/kartverket/skiperator/api/v1alpha1"
-	"github.com/kartverket/skiperator/pkg/mesh"
-	"github.com/kartverket/skiperator/pkg/reconciliation"
-	"github.com/kartverket/skiperator/pkg/util"
+	"github.com/kartverket/skiperator/v2/api/common/podtypes"
+	skiperatorv1alpha1 "github.com/kartverket/skiperator/v2/api/v1alpha1"
+	"github.com/kartverket/skiperator/v2/pkg/mesh"
+	"github.com/kartverket/skiperator/v2/pkg/reconciliation"
+	"github.com/kartverket/skiperator/v2/pkg/util"
 	v1 "k8s.io/api/core/v1"
 	networkingv1 "k8s.io/api/networking/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -52,8 +52,8 @@ func generateForCommon(r reconciliation.Reconciliation) error {
 		inboundPort = int32(application.IngressTargetPort())
 	}
 
-	ingressRules := getIngressRules(accessPolicy, ingresses, r.MeshMode(), namespace, inboundPort)
-	egressRules := getEgressRules(accessPolicy, object)
+	ingressRules := getIngressRules(accessPolicy, ingresses, r.MeshMode(), r.GetSkiperatorConfig().EnableAmbientInterop, namespace, inboundPort)
+	egressRules := getEgressRules(accessPolicy, object, r.MeshMode())
 
 	netpolSpec := networkingv1.NetworkPolicySpec{
 		PodSelector: metav1.LabelSelector{MatchLabels: util.GetPodAppSelector(name)},
@@ -103,7 +103,7 @@ func getCloudSQLEgressRule(skipObject skiperatorv1alpha1.SKIPObject) networkingv
 	}
 }
 
-func getEgressRules(accessPolicy *podtypes.AccessPolicy, skipObject skiperatorv1alpha1.SKIPObject) []networkingv1.NetworkPolicyEgressRule {
+func getEgressRules(accessPolicy *podtypes.AccessPolicy, skipObject skiperatorv1alpha1.SKIPObject, meshMode mesh.Mode) []networkingv1.NetworkPolicyEgressRule {
 	var egressRules []networkingv1.NetworkPolicyEgressRule
 
 	if util.IsCloudSqlProxyEnabled(skipObject.GetCommonSpec().GCP) {
@@ -118,7 +118,7 @@ func getEgressRules(accessPolicy *podtypes.AccessPolicy, skipObject skiperatorv1
 		if rule.Ports == nil {
 			continue
 		}
-		egressRules = append(egressRules, getEgressRule(rule, skipObject.GetNamespace()))
+		egressRules = append(egressRules, getEgressRule(rule, skipObject.GetNamespace(), meshMode.IsEnabled()))
 	}
 
 	for _, externalRule := range accessPolicy.Outbound.External {
@@ -156,8 +156,18 @@ func mapExternalPortsToNetworkPolicyPorts(externalPorts []podtypes.ExternalPort)
 	return ports
 }
 
-func getEgressRule(outboundRule podtypes.InternalRule, namespace string) networkingv1.NetworkPolicyEgressRule {
-	slices.SortFunc(outboundRule.Ports, sortNetPolPorts)
+// getEgressRule opens the ports of an outbound rule. Pods in the mesh also open
+// the HBONE port. Ambient pods send traffic to other pods on that port instead
+// of the application port, and sidecars do the same when the destination is an
+// ambient pod. The destination's mesh mode is unknown here, so the port is
+// opened for every destination the rule selects.
+// https://istio.io/latest/docs/ambient/usage/add-workloads/
+func getEgressRule(outboundRule podtypes.InternalRule, namespace string, withHBONE bool) networkingv1.NetworkPolicyEgressRule {
+	ports := slices.Clone(outboundRule.Ports)
+	slices.SortFunc(ports, sortNetPolPorts)
+	if withHBONE {
+		ports = append(ports, hbonePort())
+	}
 	egressRuleForOutboundRule := networkingv1.NetworkPolicyEgressRule{
 		To: []networkingv1.NetworkPolicyPeer{
 			{
@@ -167,13 +177,13 @@ func getEgressRule(outboundRule podtypes.InternalRule, namespace string) network
 				NamespaceSelector: getNamespaceSelector(outboundRule, namespace),
 			},
 		},
-		Ports: outboundRule.Ports,
+		Ports: ports,
 	}
 	return egressRuleForOutboundRule
 }
 
 // TODO Clean up better
-func getIngressRules(accessPolicy *podtypes.AccessPolicy, ingresses []string, meshMode mesh.Mode, namespace string, port int32) []networkingv1.NetworkPolicyIngressRule {
+func getIngressRules(accessPolicy *podtypes.AccessPolicy, ingresses []string, meshMode mesh.Mode, ambientInterop bool, namespace string, port int32) []networkingv1.NetworkPolicyIngressRule {
 	var ingressRules []networkingv1.NetworkPolicyIngressRule
 
 	if len(ingresses) > 0 {
@@ -228,30 +238,68 @@ func getIngressRules(accessPolicy *podtypes.AccessPolicy, ingresses []string, me
 	}
 
 	if accessPolicy.Inbound != nil {
-		ingressRules = append(ingressRules, networkingv1.NetworkPolicyIngressRule{
-			From:  getInboundPolicyPeers(accessPolicy.Inbound.Rules, namespace),
-			Ports: getInboundPorts(port, meshMode),
-		})
+		// Ambient pods always receive mesh traffic on the HBONE port. Sidecar pods
+		// need it only when ambient sources call them (ambientInterop).
+		withHBONE := meshMode == mesh.ModeAmbient || (meshMode == mesh.ModeSidecar && ambientInterop)
+		ingressRules = append(ingressRules, getInboundIngressRules(accessPolicy.Inbound.Rules, namespace, port, withHBONE)...)
 	}
 
 	return ingressRules
 }
 
-// TODO investigate if we can just return nil if SKIPJob
-func getInboundPolicyPeers(inboundRules []podtypes.InternalRule, namespace string) []networkingv1.NetworkPolicyPeer {
-	var policyPeers []networkingv1.NetworkPolicyPeer
+// getInboundIngressRules puts all inbound rules without ports into one shared
+// ingress rule for the inbound port. Each rule with ports gets its own ingress
+// rule that opens the inbound port and the ports of the rule. withHBONE also
+// opens the HBONE port next to the inbound port and the ports of each rule.
+func getInboundIngressRules(
+	inboundRules []podtypes.InternalRule,
+	namespace string,
+	port int32,
+	withHBONE bool,
+) []networkingv1.NetworkPolicyIngressRule {
+	inboundPorts := getInboundPorts(port, withHBONE)
+	// Without an inbound port the shared rule is not port restricted, but a rule
+	// with ports still needs the HBONE port next to its own ports.
+	portRuleBase := inboundPorts
+	if port == 0 && withHBONE {
+		portRuleBase = []networkingv1.NetworkPolicyPort{hbonePort()}
+	}
+	var sharedPeers []networkingv1.NetworkPolicyPeer
+	var portRules []networkingv1.NetworkPolicyIngressRule
 
 	for _, inboundRule := range inboundRules {
+		peer := getInboundPolicyPeer(inboundRule, namespace)
+		if len(inboundRule.Ports) == 0 {
+			sharedPeers = append(sharedPeers, peer)
+			continue
+		}
 
-		policyPeers = append(policyPeers, networkingv1.NetworkPolicyPeer{
-			NamespaceSelector: getNamespaceSelector(inboundRule, namespace),
-			PodSelector: &metav1.LabelSelector{
-				MatchLabels: map[string]string{"app": inboundRule.Application},
-			},
+		portRules = append(portRules, networkingv1.NetworkPolicyIngressRule{
+			From:  []networkingv1.NetworkPolicyPeer{peer},
+			Ports: append(slices.Clone(portRuleBase), inboundRule.Ports...),
 		})
 	}
 
-	return policyPeers
+	// The shared rule is kept when there are no rules at all. It then has no
+	// sources, so all pods can reach the inbound port, as before this change.
+	if len(sharedPeers) == 0 && len(portRules) > 0 {
+		return portRules
+	}
+
+	sharedRule := networkingv1.NetworkPolicyIngressRule{
+		From:  sharedPeers,
+		Ports: inboundPorts,
+	}
+	return append([]networkingv1.NetworkPolicyIngressRule{sharedRule}, portRules...)
+}
+
+func getInboundPolicyPeer(inboundRule podtypes.InternalRule, namespace string) networkingv1.NetworkPolicyPeer {
+	return networkingv1.NetworkPolicyPeer{
+		NamespaceSelector: getNamespaceSelector(inboundRule, namespace),
+		PodSelector: &metav1.LabelSelector{
+			MatchLabels: map[string]string{"app": inboundRule.Application},
+		},
+	}
 }
 
 func getNamespaceSelector(rule podtypes.InternalRule, appNamespace string) *metav1.LabelSelector {
@@ -304,29 +352,33 @@ func getGatewayIngressRule(isInternal bool, port int32, meshMode mesh.Mode) netw
 				},
 			},
 		},
-		Ports: getInboundPorts(port, meshMode),
+		Ports: getInboundPorts(port, meshMode == mesh.ModeAmbient),
 	}
 }
 
 // getInboundPorts restricts an ingress rule to the port that receives traffic.
-// Ambient tunnels mesh traffic to ztunnel's HBONE port instead of the
-// application port, so ambient pods must accept both from the same sources.
-// A zero port means the rule is not port restricted at all.
+// Ambient tunnels mesh traffic to the HBONE port instead of the application
+// port, so a pod that receives HBONE traffic must accept both from the same
+// sources (withHBONE). A zero port means the rule is not port restricted at all.
 // https://istio.io/latest/docs/ambient/usage/networkpolicy/
-func getInboundPorts(port int32, meshMode mesh.Mode) []networkingv1.NetworkPolicyPort {
+func getInboundPorts(port int32, withHBONE bool) []networkingv1.NetworkPolicyPort {
 	if port == 0 {
 		return nil
 	}
 
 	ports := []networkingv1.NetworkPolicyPort{{Port: new(intstr.FromInt32(port))}}
-	if meshMode == mesh.ModeAmbient {
-		ports = append(ports, networkingv1.NetworkPolicyPort{
-			Protocol: new(v1.ProtocolTCP),
-			Port:     new(mesh.ZtunnelInboundPort),
-		})
+	if withHBONE {
+		ports = append(ports, hbonePort())
 	}
 
 	return ports
+}
+
+func hbonePort() networkingv1.NetworkPolicyPort {
+	return networkingv1.NetworkPolicyPort{
+		Protocol: new(v1.ProtocolTCP),
+		Port:     new(mesh.ZtunnelInboundPort),
+	}
 }
 
 var sortNetPolPorts = func(a networkingv1.NetworkPolicyPort, b networkingv1.NetworkPolicyPort) int {

@@ -211,7 +211,7 @@ sites pass twice.
 
 Note: the `../pkg/util` entries are exported Go symbols. They break no operator
 behavior and no CRD. They do change the Go package surface, so make sure that
-no other repository imports `github.com/kartverket/skiperator/pkg/util` before
+no other repository imports `github.com/kartverket/skiperator/v2/pkg/util` before
 you delete them.
 
 ### E12. `delete` — remove the unreachable type guards in generators

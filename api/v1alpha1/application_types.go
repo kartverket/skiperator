@@ -7,8 +7,8 @@ import (
 	"time"
 
 	"github.com/go-logr/logr"
-	"github.com/kartverket/skiperator/api/common"
-	"github.com/kartverket/skiperator/pkg/util"
+	"github.com/kartverket/skiperator/v2/api/common"
+	"github.com/kartverket/skiperator/v2/pkg/util"
 	corev1 "k8s.io/api/core/v1"
 	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -308,7 +308,7 @@ type ApplicationSpec struct {
 	IstioSettings *IstioSettingsApplication `json:"istioSettings,omitempty"`
 
 	// Stateful, when set with enabled=true, generates a StatefulSet instead of a Deployment.
-	// Requires VolumeClaimTemplates. Disallows Strategy.Type=Recreate and HPA-range replicas.
+	// Disallows Strategy.Type=Recreate and HPA-range replicas.
 	// The enabled flag is immutable - delete and recreate the Application to change.
 	//
 	//+kubebuilder:validation:Optional

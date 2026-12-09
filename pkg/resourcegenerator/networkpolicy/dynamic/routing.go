@@ -3,10 +3,10 @@ package dynamic
 import (
 	"fmt"
 
-	skiperatorv1alpha1 "github.com/kartverket/skiperator/api/v1alpha1"
-	"github.com/kartverket/skiperator/pkg/mesh"
-	"github.com/kartverket/skiperator/pkg/reconciliation"
-	"github.com/kartverket/skiperator/pkg/util"
+	skiperatorv1alpha1 "github.com/kartverket/skiperator/v2/api/v1alpha1"
+	"github.com/kartverket/skiperator/v2/pkg/mesh"
+	"github.com/kartverket/skiperator/v2/pkg/reconciliation"
+	"github.com/kartverket/skiperator/v2/pkg/util"
 	networkingv1 "k8s.io/api/networking/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
@@ -62,7 +62,7 @@ func generateForRouting(r reconciliation.Reconciliation) error {
 							},
 						},
 					},
-					Ports: getInboundPorts(targetPort, r.MeshMode()),
+					Ports: getInboundPorts(targetPort, r.MeshMode() == mesh.ModeAmbient),
 				},
 			},
 		}

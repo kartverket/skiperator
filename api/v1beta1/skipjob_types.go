@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	commontypes "github.com/kartverket/skiperator/api/common"
+	commontypes "github.com/kartverket/skiperator/v2/api/common"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )

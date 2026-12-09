@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/kartverket/skiperator/pkg/log"
+	"github.com/kartverket/skiperator/v2/pkg/log"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	corev1 "k8s.io/api/core/v1"

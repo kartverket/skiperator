@@ -3,10 +3,10 @@ package serviceentry
 import (
 	"testing"
 
-	"github.com/kartverket/skiperator/api/common/istiotypes"
-	"github.com/kartverket/skiperator/api/common/podtypes"
-	skiperatorv1alpha1 "github.com/kartverket/skiperator/api/v1alpha1"
-	"github.com/kartverket/skiperator/pkg/testutil"
+	"github.com/kartverket/skiperator/v2/api/common/istiotypes"
+	"github.com/kartverket/skiperator/v2/api/common/podtypes"
+	skiperatorv1alpha1 "github.com/kartverket/skiperator/v2/api/v1alpha1"
+	"github.com/kartverket/skiperator/v2/pkg/testutil"
 	"github.com/stretchr/testify/assert"
 	networkingv1api "istio.io/api/networking/v1"
 )

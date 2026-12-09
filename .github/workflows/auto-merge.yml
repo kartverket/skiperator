@@ -7,4 +7,4 @@ jobs:
       id-token: write
       contents: write
       pull-requests: write
-    uses: kartverket/github-workflows/.github/workflows/auto-merge-dependabot.yml@c3fabaec85ee208e5f10782ac71b5a82b30c6bb3 # v4.13.2
+    uses: kartverket/github-workflows/.github/workflows/auto-merge-dependabot.yml@abd49cf145a8d62b104ebd72f576b7e80276f5ee # v5.1.2
