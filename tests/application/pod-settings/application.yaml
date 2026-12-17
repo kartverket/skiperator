@@ -8,3 +8,10 @@ spec:
   podSettings:
     annotations:
       testLabel: "testing"
+    nodeSelector:
+      kubernetes.io/arch: amd64
+    tolerations:
+      - key: dedicated
+        operator: Equal
+        value: gpu
+        effect: NoSchedule
