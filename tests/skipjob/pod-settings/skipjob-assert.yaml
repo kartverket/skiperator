@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: skipjob-pod-settings
+spec:
+  template:
+    spec:
+      containers:
+        - name: skipjob-pod-settings-skipjob
+          image: image
+      nodeSelector:
+        kubernetes.io/arch: amd64
+      tolerations:
+        - key: dedicated
+          operator: Equal
+          value: gpu
+          effect: NoSchedule

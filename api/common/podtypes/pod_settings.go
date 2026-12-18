@@ -1,5 +1,7 @@
 package podtypes
 
+import corev1 "k8s.io/api/core/v1"
+
 // PodSettings
 //
 // +kubebuilder:object:generate=true
@@ -22,4 +24,15 @@ type PodSettings struct {
 	//+kubebuilder:validation:Optional
 	//+kubebuilder:default:=false
 	DisablePodSpreadTopologyConstraints bool `json:"disablePodSpreadTopologyConstraints,omitempty"`
+
+	// NodeSelector is a selector which must be true for the pod to fit on a node.
+	// Selector which must match a node's labels for the pod to be scheduled on that node.
+	//
+	//+kubebuilder:validation:Optional
+	NodeSelector map[string]string `json:"nodeSelector,omitempty"`
+
+	// Tolerations allow the scheduler to schedule pods onto nodes with matching taints.
+	//
+	//+kubebuilder:validation:Optional
+	Tolerations []corev1.Toleration `json:"tolerations,omitempty"`
 }

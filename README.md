@@ -171,6 +171,13 @@ spec:
       some-annotation: some-value
     terminationGracePeriodSeconds: 30
     disablePodSpreadTopologyConstraints: false
+    nodeSelector:
+      kubernetes.io/arch: amd64
+    tolerations:
+      - key: dedicated
+        operator: Equal
+        value: gpu
+        effect: NoSchedule
   # istioSettings are used to configure istio specific resources. Currently, adjusting sampling interval for tracing is 
   # the only supported option.
   istioSettings:
@@ -275,6 +282,18 @@ spec:
   # Miscellaneous
   priority: ""
   restartPolicy: ""
+  podSettings:
+    annotations:
+      some-annotation: some-value
+    terminationGracePeriodSeconds: 30
+    disablePodSpreadTopologyConstraints: false
+    nodeSelector:
+      kubernetes.io/arch: amd64
+    tolerations:
+      - key: dedicated
+        operator: Equal
+        value: gpu
+        effect: NoSchedule
 ```
 
 ## Routing reference

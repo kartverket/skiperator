@@ -3238,6 +3238,14 @@ things like annotations on the Pod to change the behaviour of sidecars, and set 
         <td>false</td>
       </tr>
       <tr>
+        <td><b>nodeSelector</b></td>
+        <td>map[string]string</td>
+        <td>
+          NodeSelector is a selector which must be true for the pod to fit on a node.<br/>Selector which must match a node&#39;s labels for the pod to be scheduled on that node.<br/>
+        </td>
+        <td>false</td>
+      </tr>
+      <tr>
         <td><b>terminationGracePeriodSeconds</b></td>
         <td>integer</td>
         <td>
@@ -3245,6 +3253,76 @@ things like annotations on the Pod to change the behaviour of sidecars, and set 
           <br/>
             <i>Format</i>: int64<br/>
             <i>Default</i>: `30`<br/>
+        </td>
+        <td>false</td>
+      </tr>
+      <tr>
+        <td><b><a href="#applicationspecpodsettingstolerationsindex">tolerations</a></b></td>
+        <td>[]object</td>
+        <td>
+          Tolerations allow the scheduler to schedule pods onto nodes with matching taints.<br/>
+        </td>
+        <td>false</td>
+      </tr>
+    </tbody>
+</table>
+<a id="applicationspecpodsettingstolerationsindex"></a>
+#### Application.spec.podSettings.tolerations[index]
+
+<sup>[Parent](#applicationspecpodsettings)</sup>
+
+The pod this Toleration is attached to tolerates any taint that matches
+the triple <key,value,effect> using the matching operator <operator>.
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Required</th>
+        </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>effect</b></td>
+        <td>string</td>
+        <td>
+          Effect indicates the taint effect to match. Empty means match all taint effects.<br/>When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.<br/>
+        </td>
+        <td>false</td>
+      </tr>
+      <tr>
+        <td><b>key</b></td>
+        <td>string</td>
+        <td>
+          Key is the taint key that the toleration applies to. Empty means match all taint keys.<br/>If the key is empty, operator must be Exists; this combination means to match all values and all keys.<br/>
+        </td>
+        <td>false</td>
+      </tr>
+      <tr>
+        <td><b>operator</b></td>
+        <td>string</td>
+        <td>
+          Operator represents a key&#39;s relationship to the value.<br/>Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal.<br/>Exists is equivalent to wildcard for value, so that a pod can<br/>tolerate all taints of a particular category.<br/>Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).<br/>
+        </td>
+        <td>false</td>
+      </tr>
+      <tr>
+        <td><b>tolerationSeconds</b></td>
+        <td>integer</td>
+        <td>
+          TolerationSeconds represents the period of time the toleration (which must be<br/>of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default,<br/>it is not set, which means tolerate the taint forever (do not evict). Zero and<br/>negative values will be treated as 0 (evict immediately) by the system.<br/>
+          <br/>
+            <i>Format</i>: int64<br/>
+        </td>
+        <td>false</td>
+      </tr>
+      <tr>
+        <td><b>value</b></td>
+        <td>string</td>
+        <td>
+          Value is the taint value the toleration matches to.<br/>If the operator is Exists, the value should be empty, otherwise just a regular string.<br/>
         </td>
         <td>false</td>
       </tr>
@@ -6130,6 +6208,14 @@ PodSettings
         <td>false</td>
       </tr>
       <tr>
+        <td><b>nodeSelector</b></td>
+        <td>map[string]string</td>
+        <td>
+          NodeSelector is a selector which must be true for the pod to fit on a node.<br/>Selector which must match a node&#39;s labels for the pod to be scheduled on that node.<br/>
+        </td>
+        <td>false</td>
+      </tr>
+      <tr>
         <td><b>terminationGracePeriodSeconds</b></td>
         <td>integer</td>
         <td>
@@ -6137,6 +6223,76 @@ PodSettings
           <br/>
             <i>Format</i>: int64<br/>
             <i>Default</i>: `30`<br/>
+        </td>
+        <td>false</td>
+      </tr>
+      <tr>
+        <td><b><a href="#skipjobspeccontainerpodsettingstolerationsindex">tolerations</a></b></td>
+        <td>[]object</td>
+        <td>
+          Tolerations allow the scheduler to schedule pods onto nodes with matching taints.<br/>
+        </td>
+        <td>false</td>
+      </tr>
+    </tbody>
+</table>
+<a id="skipjobspeccontainerpodsettingstolerationsindex"></a>
+#### SKIPJob.spec.container.podSettings.tolerations[index]
+
+<sup>[Parent](#skipjobspeccontainerpodsettings)</sup>
+
+The pod this Toleration is attached to tolerates any taint that matches
+the triple <key,value,effect> using the matching operator <operator>.
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Required</th>
+        </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>effect</b></td>
+        <td>string</td>
+        <td>
+          Effect indicates the taint effect to match. Empty means match all taint effects.<br/>When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.<br/>
+        </td>
+        <td>false</td>
+      </tr>
+      <tr>
+        <td><b>key</b></td>
+        <td>string</td>
+        <td>
+          Key is the taint key that the toleration applies to. Empty means match all taint keys.<br/>If the key is empty, operator must be Exists; this combination means to match all values and all keys.<br/>
+        </td>
+        <td>false</td>
+      </tr>
+      <tr>
+        <td><b>operator</b></td>
+        <td>string</td>
+        <td>
+          Operator represents a key&#39;s relationship to the value.<br/>Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal.<br/>Exists is equivalent to wildcard for value, so that a pod can<br/>tolerate all taints of a particular category.<br/>Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).<br/>
+        </td>
+        <td>false</td>
+      </tr>
+      <tr>
+        <td><b>tolerationSeconds</b></td>
+        <td>integer</td>
+        <td>
+          TolerationSeconds represents the period of time the toleration (which must be<br/>of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default,<br/>it is not set, which means tolerate the taint forever (do not evict). Zero and<br/>negative values will be treated as 0 (evict immediately) by the system.<br/>
+          <br/>
+            <i>Format</i>: int64<br/>
+        </td>
+        <td>false</td>
+      </tr>
+      <tr>
+        <td><b>value</b></td>
+        <td>string</td>
+        <td>
+          Value is the taint value the toleration matches to.<br/>If the operator is Exists, the value should be empty, otherwise just a regular string.<br/>
         </td>
         <td>false</td>
       </tr>
@@ -9425,6 +9581,14 @@ PodSettings
         <td>false</td>
       </tr>
       <tr>
+        <td><b>nodeSelector</b></td>
+        <td>map[string]string</td>
+        <td>
+          NodeSelector is a selector which must be true for the pod to fit on a node.<br/>Selector which must match a node&#39;s labels for the pod to be scheduled on that node.<br/>
+        </td>
+        <td>false</td>
+      </tr>
+      <tr>
         <td><b>terminationGracePeriodSeconds</b></td>
         <td>integer</td>
         <td>
@@ -9432,6 +9596,76 @@ PodSettings
           <br/>
             <i>Format</i>: int64<br/>
             <i>Default</i>: `30`<br/>
+        </td>
+        <td>false</td>
+      </tr>
+      <tr>
+        <td><b><a href="#skipjobspecpodsettingstolerationsindex">tolerations</a></b></td>
+        <td>[]object</td>
+        <td>
+          Tolerations allow the scheduler to schedule pods onto nodes with matching taints.<br/>
+        </td>
+        <td>false</td>
+      </tr>
+    </tbody>
+</table>
+<a id="skipjobspecpodsettingstolerationsindex"></a>
+#### SKIPJob.spec.podSettings.tolerations[index]
+
+<sup>[Parent](#skipjobspecpodsettings)</sup>
+
+The pod this Toleration is attached to tolerates any taint that matches
+the triple <key,value,effect> using the matching operator <operator>.
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Required</th>
+        </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>effect</b></td>
+        <td>string</td>
+        <td>
+          Effect indicates the taint effect to match. Empty means match all taint effects.<br/>When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.<br/>
+        </td>
+        <td>false</td>
+      </tr>
+      <tr>
+        <td><b>key</b></td>
+        <td>string</td>
+        <td>
+          Key is the taint key that the toleration applies to. Empty means match all taint keys.<br/>If the key is empty, operator must be Exists; this combination means to match all values and all keys.<br/>
+        </td>
+        <td>false</td>
+      </tr>
+      <tr>
+        <td><b>operator</b></td>
+        <td>string</td>
+        <td>
+          Operator represents a key&#39;s relationship to the value.<br/>Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal.<br/>Exists is equivalent to wildcard for value, so that a pod can<br/>tolerate all taints of a particular category.<br/>Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).<br/>
+        </td>
+        <td>false</td>
+      </tr>
+      <tr>
+        <td><b>tolerationSeconds</b></td>
+        <td>integer</td>
+        <td>
+          TolerationSeconds represents the period of time the toleration (which must be<br/>of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default,<br/>it is not set, which means tolerate the taint forever (do not evict). Zero and<br/>negative values will be treated as 0 (evict immediately) by the system.<br/>
+          <br/>
+            <i>Format</i>: int64<br/>
+        </td>
+        <td>false</td>
+      </tr>
+      <tr>
+        <td><b>value</b></td>
+        <td>string</td>
+        <td>
+          Value is the taint value the toleration matches to.<br/>If the operator is Exists, the value should be empty, otherwise just a regular string.<br/>
         </td>
         <td>false</td>
       </tr>

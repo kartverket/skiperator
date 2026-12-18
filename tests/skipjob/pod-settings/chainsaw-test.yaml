@@ -1,0 +1,28 @@
+apiVersion: chainsaw.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: skipjob-pod-settings
+spec:
+  skip: false
+  concurrent: true
+  skipDelete: false
+  steps:
+    - try:
+        - create:
+            file: skipjob.yaml
+        - assert:
+            file: skipjob-assert.yaml
+    - try:
+        - create:
+            file: skipjob-cron.yaml
+        - assert:
+            file: skipjob-cron-assert.yaml
+    - try:
+        - patch:
+            file: skipjob-patch.yaml
+            expect:
+              - match:
+                  apiVersion: skiperator.kartverket.no/v1beta1
+                  kind: SKIPJob
+                check:
+                  (contains($error, 'immutable for one-off jobs')): true

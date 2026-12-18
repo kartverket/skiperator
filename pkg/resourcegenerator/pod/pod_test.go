@@ -111,3 +111,52 @@ func TestAppendUniqueVolumes(t *testing.T) {
 	names := []string{result[0].Name, result[1].Name, result[2].Name}
 	assert.Equal(t, []string{"tmp", "shared", "new"}, names)
 }
+
+func TestCreatePodSpec_NilAndEmptyPodSettingsLeaveSchedulingUnset(t *testing.T) {
+	for name, settings := range map[string]*podtypes.PodSettings{
+		"nil":   nil,
+		"empty": {},
+	} {
+		t.Run(name, func(t *testing.T) {
+			spec := CreatePodSpec(nil, nil, "sa", "medium", new(corev1.RestartPolicyAlways), settings, "my-app")
+			assert.Nil(t, spec.NodeSelector)
+			assert.Nil(t, spec.Tolerations)
+		})
+	}
+}
+
+func TestCreatePodSpec_NodeSelectorAndTolerations(t *testing.T) {
+	settings := &podtypes.PodSettings{
+		TerminationGracePeriodSeconds: 30,
+		NodeSelector: map[string]string{
+			"kubernetes.io/arch": "amd64",
+			"nodepool":           "compute",
+		},
+		Tolerations: []corev1.Toleration{
+			{
+				Key:      "dedicated",
+				Operator: corev1.TolerationOpEqual,
+				Value:    "gpu",
+				Effect:   corev1.TaintEffectNoSchedule,
+			},
+			{
+				Key:               "node.kubernetes.io/unreachable",
+				Operator:          corev1.TolerationOpExists,
+				Effect:            corev1.TaintEffectNoExecute,
+				TolerationSeconds: new(int64(30)),
+			},
+		},
+	}
+
+	spec := CreatePodSpec(nil, nil, "sa", "medium", new(corev1.RestartPolicyAlways), settings, "my-app")
+
+	assert.Equal(t, settings.NodeSelector, spec.NodeSelector)
+	assert.Equal(t, settings.Tolerations, spec.Tolerations)
+
+	// Mutating the generated PodSpec must not mutate the caller's PodSettings.
+	spec.NodeSelector["mutated"] = "true"
+	*spec.Tolerations[1].TolerationSeconds = 99
+
+	assert.NotContains(t, settings.NodeSelector, "mutated")
+	assert.Equal(t, int64(30), *settings.Tolerations[1].TolerationSeconds)
+}

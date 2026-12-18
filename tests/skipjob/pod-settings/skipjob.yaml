@@ -1,0 +1,14 @@
+apiVersion: skiperator.kartverket.no/v1beta1
+kind: SKIPJob
+metadata:
+  name: skipjob-pod-settings
+spec:
+  image: image
+  podSettings:
+    nodeSelector:
+      kubernetes.io/arch: amd64
+    tolerations:
+      - key: dedicated
+        operator: Equal
+        value: gpu
+        effect: NoSchedule

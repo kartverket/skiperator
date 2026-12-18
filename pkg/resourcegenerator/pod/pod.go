@@ -2,6 +2,7 @@ package pod
 
 import (
 	"fmt"
+	"maps"
 
 	"github.com/kartverket/skiperator/v2/api/common/podtypes"
 	skiperatorv1alpha1 "github.com/kartverket/skiperator/v2/api/v1alpha1"
@@ -41,6 +42,19 @@ func CreatePodSpec(containers []corev1.Container, volumes []corev1.Volume, servi
 		}
 	}
 
+	var nodeSelector map[string]string
+	if len(podSettings.NodeSelector) > 0 {
+		nodeSelector = maps.Clone(podSettings.NodeSelector)
+	}
+
+	var tolerations []corev1.Toleration
+	if len(podSettings.Tolerations) > 0 {
+		tolerations = make([]corev1.Toleration, len(podSettings.Tolerations))
+		for i := range podSettings.Tolerations {
+			podSettings.Tolerations[i].DeepCopyInto(&tolerations[i])
+		}
+	}
+
 	p := corev1.PodSpec{
 		Volumes:                       volumes,
 		Containers:                    containers,
@@ -50,6 +64,8 @@ func CreatePodSpec(containers []corev1.Container, volumes []corev1.Volume, servi
 		ServiceAccountName:            serviceAccountName,
 		DeprecatedServiceAccount:      serviceAccountName,
 		NodeName:                      "",
+		NodeSelector:                  nodeSelector,
+		Tolerations:                   tolerations,
 		HostNetwork:                   false,
 		HostPID:                       false,
 		HostIPC:                       false,
