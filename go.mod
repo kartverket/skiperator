@@ -12,7 +12,7 @@ require (
 	github.com/nais/digdirator v0.0.0-20260827065558-5cbe388e22e8
 	github.com/nais/liberator v0.0.0-20261125100045-31a62ea36e6a
 	github.com/pkg/errors v0.9.1
-	github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.95.2
+	github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.96.0
 	github.com/prometheus/client_golang v1.25.0
 	github.com/r3labs/diff/v3 v3.0.2
 	github.com/stretchr/testify v1.12.1
