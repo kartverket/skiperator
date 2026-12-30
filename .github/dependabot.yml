@@ -17,6 +17,13 @@ updates:
       k8s-io:
         patterns:
           - "k8s.io/*"
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "Europe/Oslo"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
